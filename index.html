@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — C-DAC ACC-HPC-AI CCEE 2027</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/print.css">
+</head>
+<body>
+<div class="layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="menu-btn" class="menu-btn">Menu</button>
+        <h1>Dashboard</h1>
+      </div>
+      <div class="controls-row" style="margin:0">
+        <button class="btn btn-sm" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn btn-sm" onclick="window.CCEEStorage.exportJSON()">Export Progress</button>
+      </div>
+    </div>
+    
+<div class="notice"><strong>Exam Countdown (Asia/Kolkata):</strong> <span id="exam-countdown">Calculating...</span> &bull; Five confirmed CCEE exams = 200 marks total. Effective Communication is included as an additional requested subject.</div>
+<div class="controls-row">
+  <input class="search-bar" type="text" placeholder="Search questions, topics, IDs (e.g., CUDA, Docker, IQR)..." oninput="window.runGlobalSearch(this.value)" style="flex:1">
+  <a class="btn btn-primary" href="practice.html">Start Practice</a>
+  <a class="btn" href="mock-exam.html">Start Mock Exam</a>
+  <a class="btn" href="downloads.html">Download PDFs</a>
+</div>
+<div id="search-results" style="margin-bottom:14px"></div>
+<div id="dash-kpis" class="grid grid-4" style="margin-bottom:18px"></div>
+<h2 style="margin:14px 0 10px">Six Subject Modules</h2>
+<div id="subject-cards" class="grid grid-3"></div>
+<div class="card" style="margin-top:20px">
+  <h3 style="margin-top:0">Progress Backup &amp; Reset</h3>
+  <div class="controls-row" style="margin:0">
+    <button class="btn btn-sm" onclick="window.CCEEStorage.exportJSON()">Export Progress JSON</button>
+    <label class="btn btn-sm" style="cursor:pointer">Import JSON<input type="file" accept=".json" style="display:none" onchange="window.CCEEStorage.importJSON(this.files[0], (ok,msg)=>{alert(msg); if(ok) location.reload();})"></label>
+    <button class="btn btn-sm btn-danger" onclick="if(confirm('Reset ALL saved progress?')){window.CCEEStorage.reset();location.reload();}">Reset Progress</button>
+  </div>
+</div>
+
+    <div class="footer-note">C-DAC ACC-HPC-AI CCEE January 2027 Preparation Portal &bull; Progress is saved in this browser's localStorage and does not sync across devices. Use Export/Import JSON to back up.</div>
+  </main>
+</div>
+<script src="data/subjects.js"></script>
+<script src="data/exam-schedule.js"></script>
+<script src="data/syllabus.js"></script>
+<script src="data/coverage.js"></script>
+<script src="data/questions/hpc-questions.js"></script>
+<script src="data/questions/cloud-questions.js"></script>
+<script src="data/questions/statistics-questions.js"></script>
+<script src="data/questions/ml-questions.js"></script>
+<script src="data/questions/aptitude-questions.js"></script>
+<script src="data/questions/communication-questions.js"></script>
+<script src="data/study/hpc-study.js"></script>
+<script src="data/study/cloud-study.js"></script>
+<script src="data/study/statistics-study.js"></script>
+<script src="data/study/ml-study.js"></script>
+<script src="data/study/aptitude-study.js"></script>
+<script src="data/study/communication-study.js"></script>
+<script src="data/revision/hpc-revision.js"></script>
+<script src="data/revision/cloud-revision.js"></script>
+<script src="data/revision/statistics-revision.js"></script>
+<script src="data/revision/ml-revision.js"></script>
+<script src="data/revision/aptitude-revision.js"></script>
+<script src="data/revision/communication-revision.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/shuffle.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/practice.js"></script>
+<script src="assets/js/mock-exam.js"></script>
+<script src="assets/js/revision.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/downloads.js"></script>
+<script src="assets/js/validation.js"></script>
+<script>
+window.CCEEApp.init('', 'home');
+window.renderDashboard();
+</script>
+</body>
+</html>

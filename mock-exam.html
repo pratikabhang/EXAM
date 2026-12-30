@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Examination Mode — C-DAC ACC-HPC-AI CCEE 2027</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/print.css">
+</head>
+<body>
+<div class="layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="menu-btn" class="menu-btn">Menu</button>
+        <h1>Mock Examination Mode</h1>
+      </div>
+      <div class="controls-row" style="margin:0">
+        <button class="btn btn-sm" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn btn-sm" onclick="window.CCEEStorage.exportJSON()">Export Progress</button>
+      </div>
+    </div>
+    
+<div class="notice"><strong>Simulated Pattern Notice:</strong> Official CCEE question count and negative marking are not specified in uploaded PDFs. Use the configurable controls below. Timer uses an absolute end timestamp persisted in localStorage.</div>
+<div class="card" style="margin-bottom:16px">
+  <div class="controls-row">
+    <select id="mf-subj"><option value="all">All Subjects (Combined)</option></select>
+    <label style="font-size:0.85rem">Duration (min): <input id="mf-dur" type="number" value="60" min="5" max="180" style="width:70px"></label>
+    <label style="font-size:0.85rem">+Mark: <input id="mf-pos" type="number" value="1" step="0.25" style="width:65px"></label>
+    <label style="font-size:0.85rem">-Negative: <input id="mf-neg" type="number" value="0" step="0.25" min="0" style="width:65px"></label>
+    <button class="btn btn-primary" onclick="window.MockEngine.start(document.getElementById('mf-subj').value, document.getElementById('mf-dur').value, document.getElementById('mf-pos').value, document.getElementById('mf-neg').value)">Start New Mock Exam</button>
+  </div>
+</div>
+<div id="mock-stage"></div>
+
+    <div class="footer-note">C-DAC ACC-HPC-AI CCEE January 2027 Preparation Portal &bull; Progress is saved in this browser's localStorage and does not sync across devices. Use Export/Import JSON to back up.</div>
+  </main>
+</div>
+<script src="data/subjects.js"></script>
+<script src="data/exam-schedule.js"></script>
+<script src="data/syllabus.js"></script>
+<script src="data/coverage.js"></script>
+<script src="data/questions/hpc-questions.js"></script>
+<script src="data/questions/cloud-questions.js"></script>
+<script src="data/questions/statistics-questions.js"></script>
+<script src="data/questions/ml-questions.js"></script>
+<script src="data/questions/aptitude-questions.js"></script>
+<script src="data/questions/communication-questions.js"></script>
+<script src="data/study/hpc-study.js"></script>
+<script src="data/study/cloud-study.js"></script>
+<script src="data/study/statistics-study.js"></script>
+<script src="data/study/ml-study.js"></script>
+<script src="data/study/aptitude-study.js"></script>
+<script src="data/study/communication-study.js"></script>
+<script src="data/revision/hpc-revision.js"></script>
+<script src="data/revision/cloud-revision.js"></script>
+<script src="data/revision/statistics-revision.js"></script>
+<script src="data/revision/ml-revision.js"></script>
+<script src="data/revision/aptitude-revision.js"></script>
+<script src="data/revision/communication-revision.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/shuffle.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/practice.js"></script>
+<script src="assets/js/mock-exam.js"></script>
+<script src="assets/js/revision.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/downloads.js"></script>
+<script src="assets/js/validation.js"></script>
+<script>
+window.CCEEApp.init('', 'mock');
+
+(window.CCEE_SUBJECTS||[]).forEach(s => {
+  const o = document.createElement('option'); o.value = s.id; o.textContent = s.name;
+  document.getElementById('mf-subj').appendChild(o);
+});
+const mqs = new URLSearchParams(location.search);
+if (mqs.get('subject')) document.getElementById('mf-subj').value = mqs.get('subject');
+const st0 = window.CCEEStorage.load();
+if (st0.activeMock) window.MockEngine.resume();
+
+</script>
+</body>
+</html>

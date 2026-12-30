@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Computing & Operational Deployment Strategies — C-DAC ACC-HPC-AI CCEE 2027</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/responsive.css">
+<link rel="stylesheet" href="../assets/css/print.css">
+</head>
+<body>
+<div class="layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="menu-btn" class="menu-btn">Menu</button>
+        <h1>Cloud Computing & Operational Deployment Strategies</h1>
+      </div>
+      <div class="controls-row" style="margin:0">
+        <button class="btn btn-sm" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn btn-sm" onclick="window.CCEEStorage.exportJSON()">Export Progress</button>
+      </div>
+    </div>
+    
+<div class="card" style="border-top:4px solid #0891b2;margin-bottom:16px">
+  <p style="margin:0 0 8px">Cloud paradigms, virtualization, hypervisors, OpenStack VM management, SaaS/PaaS/IaaS/StaaS, Docker containers, and Kubernetes orchestration.</p>
+  <p style="margin:0;font-size:0.86rem;color:var(--muted)"><strong>Exam:</strong> 13 January 2027, 12:40 PM – 1:40 PM IST &bull; <strong>Source:</strong> CC & ODS.pdf (24T + 24L hrs, Sessions 1–6)</p>
+  <div class="controls-row" style="margin:12px 0 0">
+    <a class="btn btn-primary" href="../practice.html?subject=cloud">Practice Cloud & ODS MCQs</a>
+    <a class="btn" href="../mock-exam.html?subject=cloud">Take Mock Exam</a>
+    <a class="btn" href="../revision.html">Flashcards</a>
+    <a class="btn" href="../pdfs/cloud-computing/Study_Guide.pdf" download>Study Guide PDF</a>
+    <a class="btn" href="../pdfs/cloud-computing/MCQ_Question_Bank.pdf" download>MCQ Bank PDF</a>
+    <a class="btn" href="../pdfs/cloud-computing/Quick_Revision.pdf" download>Quick Revision PDF</a>
+    <a class="btn" href="../pdfs/cloud-computing/Mock_Examinations.pdf" download>Mock Papers PDF</a>
+  </div>
+</div>
+<div id="subj-modules" class="grid grid-2"></div>
+
+    <div class="footer-note">C-DAC ACC-HPC-AI CCEE January 2027 Preparation Portal &bull; Progress is saved in this browser's localStorage and does not sync across devices. Use Export/Import JSON to back up.</div>
+  </main>
+</div>
+<script src="../data/subjects.js"></script>
+<script src="../data/exam-schedule.js"></script>
+<script src="../data/syllabus.js"></script>
+<script src="../data/coverage.js"></script>
+<script src="../data/questions/hpc-questions.js"></script>
+<script src="../data/questions/cloud-questions.js"></script>
+<script src="../data/questions/statistics-questions.js"></script>
+<script src="../data/questions/ml-questions.js"></script>
+<script src="../data/questions/aptitude-questions.js"></script>
+<script src="../data/questions/communication-questions.js"></script>
+<script src="../data/study/hpc-study.js"></script>
+<script src="../data/study/cloud-study.js"></script>
+<script src="../data/study/statistics-study.js"></script>
+<script src="../data/study/ml-study.js"></script>
+<script src="../data/study/aptitude-study.js"></script>
+<script src="../data/study/communication-study.js"></script>
+<script src="../data/revision/hpc-revision.js"></script>
+<script src="../data/revision/cloud-revision.js"></script>
+<script src="../data/revision/statistics-revision.js"></script>
+<script src="../data/revision/ml-revision.js"></script>
+<script src="../data/revision/aptitude-revision.js"></script>
+<script src="../data/revision/communication-revision.js"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/shuffle.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script src="../assets/js/practice.js"></script>
+<script src="../assets/js/mock-exam.js"></script>
+<script src="../assets/js/revision.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/downloads.js"></script>
+<script src="../assets/js/validation.js"></script>
+<script>
+window.CCEEApp.init('../', 'cloud');
+
+const mods = (window.CCEE_STUDY && window.CCEE_STUDY['cloud']) || [];
+document.getElementById('subj-modules').innerHTML = mods.map(m => `
+  <div class="card">
+    <h3 style="margin:0 0 6px">${window.CCEEApp.esc(m.title)}</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin:0 0 8px">${window.CCEEApp.esc(m.summary)}</p>
+    <ul style="margin:0 0 0 18px;font-size:0.88rem">${m.points.map(p => `<li>${window.CCEEApp.esc(p)}</li>`).join('')}</ul>
+  </div>
+`).join('');
+
+</script>
+</body>
+</html>

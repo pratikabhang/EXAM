@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personalized Study Plan — C-DAC ACC-HPC-AI CCEE 2027</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/print.css">
+</head>
+<body>
+<div class="layout">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="menu-btn" class="menu-btn">Menu</button>
+        <h1>Personalized Study Plan</h1>
+      </div>
+      <div class="controls-row" style="margin:0">
+        <button class="btn btn-sm" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn btn-sm" onclick="window.CCEEStorage.exportJSON()">Export Progress</button>
+      </div>
+    </div>
+    
+<div class="card">
+  <h2 style="margin-top:0">CCEE January 2027 Study Plan (From 30 Dec 2026)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Date Window</th><th>Primary Focus</th><th>4 hrs/day</th><th>6 hrs/day</th><th>8 hrs/day</th></tr></thead>
+    <tbody>
+      <tr><td>30 Dec – 2 Jan</td><td>Advanced HPC Programming (OpenACC, OpenCL/SYCL, CUDA, Tools)</td><td>Study + 10 MCQs</td><td>Study + 15 MCQs</td><td>Study + Lab + 25 MCQs</td></tr>
+      <tr><td>3 Jan – 5 Jan</td><td>Cloud Computing &amp; ODS (Virtualization, OpenStack, Docker, K8s)</td><td>Study + 10 MCQs</td><td>Study + 15 MCQs</td><td>Study + CLI + 20 MCQs</td></tr>
+      <tr><td>6 Jan – 8 Jan</td><td>Stats &amp; Python (Inference, NumPy/Pandas, Scraping, Power BI)</td><td>Study + 10 MCQs</td><td>Study + 15 MCQs</td><td>Study + Code + 20 MCQs</td></tr>
+      <tr><td>9 Jan – 10 Jan</td><td>ML, DL &amp; OpenVINO + Flask Deployment</td><td>Study + 10 MCQs</td><td>Study + 15 MCQs</td><td>Study + Metrics + 20 MCQs</td></tr>
+      <tr><td>11 Jan – 12 Jan</td><td>Aptitude + Effective Communication + Mock Exams</td><td>1 Mock + Revise</td><td>2 Mocks + Weak Topics</td><td>2 Mocks + Full Revision</td></tr>
+      <tr><td>13 – 15 Jan 2027</td><td>Exam Days (13 Jan: HPC &amp; Cloud; 14 Jan: Stat &amp; ML; 15 Jan: Apt)</td><td colspan="3">Flashcards, formula sheets, rest &amp; sleep</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+    <div class="footer-note">C-DAC ACC-HPC-AI CCEE January 2027 Preparation Portal &bull; Progress is saved in this browser's localStorage and does not sync across devices. Use Export/Import JSON to back up.</div>
+  </main>
+</div>
+<script src="data/subjects.js"></script>
+<script src="data/exam-schedule.js"></script>
+<script src="data/syllabus.js"></script>
+<script src="data/coverage.js"></script>
+<script src="data/questions/hpc-questions.js"></script>
+<script src="data/questions/cloud-questions.js"></script>
+<script src="data/questions/statistics-questions.js"></script>
+<script src="data/questions/ml-questions.js"></script>
+<script src="data/questions/aptitude-questions.js"></script>
+<script src="data/questions/communication-questions.js"></script>
+<script src="data/study/hpc-study.js"></script>
+<script src="data/study/cloud-study.js"></script>
+<script src="data/study/statistics-study.js"></script>
+<script src="data/study/ml-study.js"></script>
+<script src="data/study/aptitude-study.js"></script>
+<script src="data/study/communication-study.js"></script>
+<script src="data/revision/hpc-revision.js"></script>
+<script src="data/revision/cloud-revision.js"></script>
+<script src="data/revision/statistics-revision.js"></script>
+<script src="data/revision/ml-revision.js"></script>
+<script src="data/revision/aptitude-revision.js"></script>
+<script src="data/revision/communication-revision.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/shuffle.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/practice.js"></script>
+<script src="assets/js/mock-exam.js"></script>
+<script src="assets/js/revision.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/downloads.js"></script>
+<script src="assets/js/validation.js"></script>
+<script>
+window.CCEEApp.init('', 'plan');
+
+</script>
+</body>
+</html>
